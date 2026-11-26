@@ -38,7 +38,7 @@ def saida_4():
     andar_reto(15,100)
     a_motor.run_time(-500,1300)
     andar_reto(-15,400)
-    turn(70)
+    turn(-70)
     andar_reto(70,900)
 
     pass
