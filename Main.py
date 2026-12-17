@@ -1,3 +1,5 @@
+
+#verdadeiro e o de baixo
 from pybricks.tools import wait,StopWatch,hub_menu
 from pybricks.parameters import Color
 import funcoes_btf as F
@@ -25,20 +27,28 @@ def saida_2():
     andar_reto(-70)
 
 def saida_3():
-    andar_reto(82)
-    a_motor.dc(-100)
-    wait(300)
-    a_motor.hold()
-    andar_reto(-10)
+    a_motor.run_angle(-500,100, wait=False)
+    andar_reto(84)
+    right_motor.run_angle(400,130)
+    andar_devagar(10)
+    curva(-590,-70)
+    andar_reto(-25)
+    
     
 def saida_4():
-    a_motor.run_time(-500,400, wait=False)
-    andar_reto(68)
-    turn(-33.5)
-    andar_devagar(16)
-    a_motor.run_time(-500,1300)
-    andar_reto(-10)
-    curva(-590,-70)
+    andar_reto(80)
+    left_motor.run_angle(400,65)
+    b_motor.run_target(500,-42)
+    andar_reto(3)
+    left_motor.run_angle(400,-66.5)
+    andar_reto(-5)
+    b_motor.run_target(500,-5)
+    andar_reto_suave(13)
+    andar_reto(-70)
+    turn(40)
+    andar_reto(-20)
+    
+    
 def saida_5():
     drive_base.use_gyro(True)
     andar_reto(24)
@@ -53,7 +63,7 @@ def saida_5():
     andar_reto_suave(27)
     andar_reto_suave(-27)
     turn(-145)
-    andar_reto(44)
+    andar_reto(48)
     
 
 def saida_6():
@@ -81,17 +91,18 @@ def saida_8():
     andar_devagar(14)
     b_motor.run_target(9000,50)
     andar_reto(-13)
-    left_motor.run_angle(600,322) #ANDRESSA
+    left_motor.run_angle(600,329) #ANDRESSA
     andar_reto(17)
     andar_reto(-7)
     turn(-17)
-    andar_reto(9)
-    curva(725,43)
+    andar_reto(12)
+    turn(44)
+    andar_reto(45)
 
 def saida_9():
     a_motor.run_time(-400,900, wait=False)
     b_motor.run_target(2000,-36,wait=False)
-    andar_reto(49)
+    andar_reto_suave(49)
     turn(-15)
     b_motor.run_target(50,0)
     andar_reto_suave(-21.5)
@@ -157,3 +168,4 @@ while True:
         print("Erro de angulo(graus):",round(drive_base.angle()-F._alvo,1))
     liberar_motores()
     proxima_saida = numero_saida%len(saidas)+1
+
